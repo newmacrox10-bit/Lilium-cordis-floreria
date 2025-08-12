@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LILIUM CORDIS - Florería</title>
+  <style>
+    :root {
+  --font-title: 'Cormorant Garamond', serif;
+  --font-body: 'Poppins', sans-serif;
+  }
+
+    body {
+  font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .titulo {
+  font-family: var(--font-title);
+  }
+
+    :root {
+      
+      --rosa-claro: #ffe3e3;
+      --rosa-fuerte: #ffb3c1;
+      --gris: #333;
+      --blanco: #ffffff;
+      --font-title: 'Playfair Display', serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--blanco);
+      color: var(--gris);
+      line-height: 1.6;
+    }
+
+    .capa {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .capa img.fondo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      filter: brightness(0.6);
+    }
+
+    header {
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--blanco);
+    }
+
+    header h1 {
+      font-family: var(--font-title);
+      font-size: 4rem;
+    }
+
+    header p {
+      font-size: 1.5rem;
+    }
+
+    nav {
+      background-color: var(--rosa-claro);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--gris);
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--rosa-fuerte);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      color: var(--rosa-fuerte);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .item {
+      text-align: center;
+    }
+
+    .item img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+    .item img:hover {
+      transform: scale(1.03);
+    }
+
+    .item button {
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--rosa-fuerte);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .item button:hover {
+      background-color: #ff8297;
+    }
+
+    #carrito-flotante {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: var(--rosa-claro);
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      max-width: 300px;
+      z-index: 2000;
+    }
+
+    #carrito-flotante ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+
+    #carrito-flotante li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .eliminar {
+      background-color: transparent;
+      color: red;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .contacto p, .contacto a {
+      text-align: center;
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      color: var(--gris);
+    }
+
+    footer {
+      background: var(--rosa-claro);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+    #enviarPedidoWhatsApp{
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #25d366; 
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+#enviarPedidoWhatsApp:hover {
+  background-color: #1ebe5d;
+}
+    
+  </style>
+</head>
+<body>
+    
+  <div class="capa">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80" class="fondo" alt="Fondo floral">
+    <header>
+      <div>
+        <h1>LILIUM CORDIS</h1>
+        <p>El arte floral que nace del corazón</p>
+      </div>
+    </header>
+  </div>
+
+  <nav>
+    <a href="#sobre">Sobre Nosotros</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="sobre">
+    <h2>Sobre Nosotros</h2>
+    <p>En <strong>LILIUM CORDIS</strong> creemos que las flores no necesitan una ocasión especial para ser regaladas. Cada día es una oportunidad para sorprender, para demostrar cariño o para recordarnos a nosotros mismos que merecemos belleza y alegría.
+
+Nuestro compromiso es ofrecerte el mejor servicio, cuidando cada detalle desde la selección de las flores más frescas hasta la presentación final, para que cada arreglo transmita emociones únicas.
+
+Ya sea para celebrar un momento importante o simplemente para llenar tu día de color, en LILIUM CORDIS encontrarás siempre un pedacito de naturaleza convertido en arte. Porque regalar flores es regalar sonrisas… y tú también mereces la tuya.
+
+</p>
+  </section>
+
+  <section id="galeria">
+    <h2>Galería</h2>
+    <div class="gallery" id="productos">
+      <!-- Productos -->
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h2>Contacto</h2>
+    <p>📍TIENDA VIRTUAL </p>
+    <p>📞 WhatsApp: <a href="https://api.whatsapp.com/send/?phone=51967405211&text&type=phone_number&app_absent=0" target="_blank">+51 967 405 211 </a></p>
+    <p>Si deseas ramos personalizados escribe al privado </p>
+  </section>
+<section style="background-color: #ffe3e3; padding: 2rem; text-align: center; font-size: 1.3rem; font-style: italic;">
+  “No esperes una ocasión especial para regalar flores… cada día es perfecto para florecer.”
+</section>
+  <footer>
+    <p>&copy; 2025 LILIUM CORDIS. Todos los derechos reservados.</p>
+  </footer>
+
+  <div id="carrito-flotante">
+    <h3>🧺 Carrito</h3>
+    <ul id="lista-carrito"></ul>
+    <p id="total">Total: S/ 0</p>
+    <button id="enviarPedidoWhatsApp" onclick="enviarPedidoWhatsApp()">
+   📩 Pedir por WhatsApp
+</button>
+
+  </div>
+  
+
+  <script>
+    
+    const carrito = [];
+
+    const productos = [
+      { nombre: 'Ramo Rosas multicolor', precio: 60, imagen: 'https://i.pinimg.com/736x/8f/04/b5/8f04b55735154637a2c7ebcddc41062b.jpg' },
+      { nombre: 'Ramo Astromelia', precio: 25, imagen: 'https://i.pinimg.com/1200x/b6/19/a5/b619a5c5f2ff28b1b945797fb53e0e84.jpg' },
+      { nombre: 'Ramo girasoles ', precio: 40, imagen: 'https://i.pinimg.com/736x/3c/80/b9/3c80b953ec970a74a6d5c6b3e46ad122.jpg' },
+      { nombre: 'Ramo rosas rojas', precio: 50, imagen: 'https://i.pinimg.com/736x/4e/69/d3/4e69d305cbf6a8a6671a87f83f9df85c.jpg' },
+      { nombre: 'Ramo rosas rosadas', precio: 50, imagen: 'https://i.pinimg.com/1200x/b1/d9/3c/b1d93c1c6f10bd5ca39e25e096ea86d4.jpg' },
+      { nombre: 'Ramo minirosas', precio: 75, imagen: 'https://i.pinimg.com/1200x/ec/3b/59/ec3b599dbbc80188aafa1deac83a322b.jpg' }
+    ];
+
+    const contenedorProductos = document.getElementById('productos');
+    productos.forEach(producto => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <img src="${producto.imagen}" alt="${producto.nombre}" />
+        <p>${producto.nombre} - S/ ${producto.precio}</p>
+        <button onclick="agregarAlCarrito('${producto.nombre}', ${producto.precio})">Agregar al carrito</button>
+      `;
+      contenedorProductos.appendChild(div);
+    });
+
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      actualizarCarrito();
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('lista-carrito');
+      const total = document.getElementById('total');
+      lista.innerHTML = '';
+      let suma = 0;
+      carrito.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item.nombre} - S/ ${item.precio} <button class="eliminar" onclick="eliminarDelCarrito(${index})">✕</button>`;
+        lista.appendChild(li);
+        suma += item.precio;
+      });
+      total.textContent = `Total: S/ ${suma}`;
+    }
+    function enviarPedidoWhatsApp() {
+  if (carrito.length === 0) {
+    alert("El carrito está vacío.");
+    return;
+  }
+
+  const numeroWhatsApp = '957 405 211';
+  let mensaje = 'Hola, me gustaría hacer el siguiente pedido:%0A';
+  carrito.forEach(item => {
+    mensaje += `- ${item.nombre}: S/ ${item.precio}%0A`;
+  });
+
+  const total = carrito.reduce((suma, item) => suma + item.precio, 0);
+  mensaje += `Total: S/ ${total}`;
+
+  const url = `https://api.whatsapp.com/send/?phone=967405211&text=${mensaje}`;
+  window.open(url, '_blank');
+}
+
+  </script>
+</body>
+</html>
